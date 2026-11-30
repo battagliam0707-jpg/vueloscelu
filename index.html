@@ -1143,6 +1143,13 @@
     // -----------------------------------------------------------------------
     function setFilter(key, value) {
       state[key] = value;
+      if (key === 'mode' && value === 'growth' && state.growthBaseIdx === state.growthTargetIdx) {
+        state.growthTargetIdx = (state.growthBaseIdx + 1) % QUINQUENIOS.length;
+        const gTargetSel = document.getElementById('growth-target-select');
+        if (gTargetSel) gTargetSel.value = String(state.growthTargetIdx);
+        const sliderEl = document.getElementById('timeline-slider');
+        if (sliderEl) sliderEl.value = String(state.growthTargetIdx);
+      }
       if (key === 'quinquenio') {
         state.year = 'ALL';
         state.monthIdx = null;
@@ -1150,6 +1157,16 @@
         const qIndex = QUINQUENIOS.findIndex(q => q.id === value);
         if (qIndex >= 0) {
           document.getElementById('timeline-slider').value = qIndex;
+          if (state.mode === 'growth') {
+            let targetIdx = qIndex;
+            if (targetIdx === state.growthBaseIdx) {
+              targetIdx = (state.growthBaseIdx + 1) % QUINQUENIOS.length;
+              document.getElementById('timeline-slider').value = targetIdx;
+            }
+            state.growthTargetIdx = targetIdx;
+            const gTargetSel = document.getElementById('growth-target-select');
+            if (gTargetSel) gTargetSel.value = String(targetIdx);
+          }
         }
       }
       if (key === 'year') {
