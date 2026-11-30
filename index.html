@@ -1946,20 +1946,7 @@ function startTimelinePlay() {
       document.getElementById('sheet-subtitle').innerHTML =
         `${orig.province} ↔ ${dest.province} · Distancia: <span class="text-slate-200 font-mono font-semibold">${route.dist} km</span>`;
 
-     // 1. Primer casillero: respeta el criterio temporal activo (quinquenio, año, mes o histórico)
-      const activeTotalVal = getRouteValue(route);
-      let periodTitle = 'TOTAL 01–26';
-      if (state.monthIdx !== null && typeof MONTHS !== 'undefined') {
-        periodTitle = `TOTAL ${MONTHS[state.monthIdx].toUpperCase()}`;
-      } else if (state.year !== 'ALL') {
-        periodTitle = `TOTAL ${state.year}`;
-      } else if (state.quinquenio !== 'ALL') {
-        periodTitle = `TOTAL ${state.quinquenio}`;
-      }
-
-      document.getElementById('sheet-total-label').textContent = periodTitle;
-      document.getElementById('sheet-total').textContent = formatNumberES(activeTotalVal);
-
+           
       // 2. Segundo casillero: ocultar Crec. Relativo en modo Volumen; mostrar solo en modo Crecimiento
       const metricsGrid = document.getElementById('sheet-metrics-grid');
       const growthBox = document.getElementById('sheet-growth-box');
@@ -1988,6 +1975,23 @@ function startTimelinePlay() {
       }
 
       document.getElementById('sheet-flight-time').textContent = `${flightMinutes} min`;
+
+     // Actualizar etiqueta y valor del primer casillero según el filtro temporal activo
+      const activeTotalVal = Math.round(getRouteValue(route) * mult);
+      let periodTitle = 'TOTAL 01–26';
+
+      if (state.monthIdx !== null && typeof MONTHS_309 !== 'undefined') {
+        periodTitle = `TOTAL ${MONTHS_309[state.monthIdx].toUpperCase()}`;
+      } else if (state.year && state.year !== 'ALL') {
+        periodTitle = `TOTAL ${state.year}`;
+      } else if (state.quinquenio && state.quinquenio !== 'ALL') {
+        const qObj = QUINQUENIOS.find(q => q.id === state.quinquenio);
+        periodTitle = `TOTAL ${qObj ? qObj.label.toUpperCase() : state.quinquenio}`;
+      }
+
+      const totalLabelEl = document.getElementById('sheet-total-label');
+      if (totalLabelEl) totalLabelEl.textContent = periodTitle;
+      document.getElementById('sheet-total').textContent = formatNumberES(activeTotalVal);
 
       // Renderizar barras por quinquenio + sparkline mensual interactiva
       const barsContainer = document.getElementById('sheet-quinquenios-bars');
