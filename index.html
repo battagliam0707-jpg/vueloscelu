@@ -1015,6 +1015,13 @@
       return sum;
     }
 
+    function hasComparableBase(route) {
+      if (state.year !== 'ALL') {
+        return getRouteYearSum(route, state.growthBaseYear) > 0;
+      }
+      return (route.q[state.growthBaseIdx] || 0) > 0;
+    }
+
     function getRouteGrowth(route) {
       if (state.year !== 'ALL') {
         const vBase = getRouteYearSum(route, state.growthBaseYear);
@@ -1034,52 +1041,13 @@
       return ((vTarget - vBase) / vBase) * 100;
     }
 
-function formatGrowthLabel(growthVal) {
+    function formatGrowthLabel(growthVal) {
       if (!Number.isFinite(growthVal)) return 'Sin base';
       if (growthVal === 0) return '0,0%';
       const sign = growthVal >= 0 ? '+' : '';
       return `${sign}${growthVal.toFixed(1).replace('.', ',')}%`;
     }
 
-    function getNearestComparableBase(route) {
-      if (state.year !== 'ALL') {
-        const targetY = Number(state.growthTargetYear);
-        for (let y = targetY - 1; y >= 2001; y--) {
-          if (y === Number(state.growthBaseYear)) continue;
-          const val = getRouteYearSum(route, y);
-          if (val > 0) {
-            const targetVal = getRouteYearSum(route, targetY);
-            const pct = ((targetVal - val) / val) * 100;
-            return { type: 'year', value: y, label: String(y), growthPct: pct };
-          }
-        }
-      } else {
-        const qLabels = ['01–05', '06–10', '11–15', '16–20', '21–25', '2026'];
-        for (let idx = state.growthTargetIdx - 1; idx >= 0; idx--) {
-          if (idx === state.growthBaseIdx) continue;
-          const val = route.q[idx] || 0;
-          if (val > 0) {
-            const targetVal = route.q[state.growthTargetIdx] || 0;
-            const pct = ((targetVal - val) / val) * 100;
-            return { type: 'q', value: idx, label: qLabels[idx], growthPct: pct };
-          }
-        }
-      }
-      return null;
-    }
-
-    function applySuggestedBase(type, val) {
-      if (type === 'year') {
-        state.growthBaseYear = Number(val);
-        const sel = document.getElementById('growth-base-year-select');
-        if (sel) sel.value = String(val);
-      } else {
-        state.growthBaseIdx = Number(val);
-        const sel = document.getElementById('growth-base-select');
-        if (sel) sel.value = String(val);
-      }
-      updateDashboardUI();
-    }
     function onGrowthCompareChange() {
       state.growthBaseIdx = parseInt(document.getElementById('growth-base-select').value, 10);
       state.growthTargetIdx = parseInt(document.getElementById('growth-target-select').value, 10);
@@ -1120,7 +1088,11 @@ function formatGrowthLabel(growthVal) {
           if (r.origin !== state.airport && r.dest !== state.airport) return false;
         }
 
-        if (getRouteValue(r) <= 0) return false;
+        if (state.mode === 'growth') {
+          if (!hasComparableBase(r)) return false;
+        } else {
+          if (getRouteValue(r) <= 0) return false;
+        }
 
         return true;
       });
