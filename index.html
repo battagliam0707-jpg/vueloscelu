@@ -1537,27 +1537,35 @@ function toggleTimelinePlay() {
 }
 
 function startTimelinePlay() {
-  state.isPlaying = true;
-  document.getElementById('text-play').textContent = 'Pausar';
-  const iconEl = document.getElementById('icon-play');
-  if (iconEl) iconEl.setAttribute('data-lucide', 'pause');
-  if (window.lucide) lucide.createIcons();
+      state.isPlaying = true;
+      document.getElementById('text-play').textContent = 'Pausar';
+      const iconEl = document.getElementById('icon-play');
+      if (iconEl) iconEl.setAttribute('data-lucide', 'pause');
+      if (window.lucide) lucide.createIcons();
 
-  const slider = document.getElementById('timeline-slider');
-  let currentIdx = 0; // Al presionar Reproducir salta automáticamente a 2001–2005
+      const slider = document.getElementById('timeline-slider');
+      let currentIdx = parseInt(slider.value, 10) || 0;
 
-  const stepFn = () => {
-    slider.value = currentIdx;
-    onTimelineSliderChange(currentIdx);
-    currentIdx++;
-    if (currentIdx >= QUINQUENIOS.length) {
-      currentIdx = 0;
+      // En modo Crecimiento (%), evitar comparar el período base contra sí mismo
+      if (state.mode === 'growth' && currentIdx === state.growthBaseIdx) {
+        currentIdx = (state.growthBaseIdx + 1) % QUINQUENIOS.length;
+      }
+
+      const stepFn = () => {
+        if (state.mode === 'growth' && currentIdx === state.growthBaseIdx) {
+          currentIdx = (currentIdx + 1) % QUINQUENIOS.length;
+        }
+        slider.value = currentIdx;
+        onTimelineSliderChange(currentIdx);
+        currentIdx++;
+        if (currentIdx >= QUINQUENIOS.length) {
+          currentIdx = 0;
+        }
+      };
+
+      stepFn();
+      state.playIntervalId = setInterval(stepFn, PLAY_SPEEDS[state.playbackSpeedIdx].ms);
     }
-  };
-
-  stepFn();
-  state.playIntervalId = setInterval(stepFn, PLAY_SPEEDS[state.playbackSpeedIdx].ms);
-}
 
     function stopTimelinePlay() {
       state.isPlaying = false;
