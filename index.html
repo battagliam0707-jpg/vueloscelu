@@ -1635,8 +1635,8 @@ function startTimelinePlay() {
     // -----------------------------------------------------------------------
   function initLeafletMap() {
       map = L.map('leaflet-map', {
-        center: [-38.8, -64.5],
-        zoom: 4,
+        center: [-40.5, -64.5],
+        zoom: 3.75,
         minZoom: 1,
         maxZoom: 16,
         zoomSnap: 0.25,
@@ -1683,11 +1683,11 @@ function startTimelinePlay() {
     }
 
     function centerArgentinaMap() {
-      if (!map) return;
-      const targetCenter = state.scope === 'internacional' ? [-12.0, -45.0] : [-38.8, -64.5];
-      const targetZoom = state.scope === 'internacional' ? 2 : 4;
-      map.flyTo(targetCenter, targetZoom, { duration: 0.8 });
-    }
+  if (!map) return;
+  const targetCenter = state.scope === 'internacional' ? [-12.0, -45.0] : [-40.5, -64.5];
+  const targetZoom = state.scope === 'internacional' ? 2 : 3.75;
+  map.flyTo(targetCenter, targetZoom, { duration: 0.8 });
+}
 
     // Esquema cromático oficial unificado:
     // - Amarillo (#facc15) para Internacionales
