@@ -1659,7 +1659,7 @@ function startTimelinePlay() {
       }).addTo(map);
 
       
-      // Capa base TMS oficial del Instituto Geográfico Nacional (IGN) - Argenmap Oscuro
+      // Capa base 1: IGN Argenmap Oscuro (por defecto)
       const argenmapOscuroLayer = L.tileLayer(
         'https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/argenmap_oscuro@EPSG%3A3857@png/{z}/{x}/{-y}.png',
         {
@@ -1671,6 +1671,28 @@ function startTimelinePlay() {
         }
       );
       argenmapOscuroLayer.addTo(map);
+
+      // Capa base 2: IGN Capa Base Argenmap (clásica)
+      const argenmapBaseLayer = L.tileLayer(
+        'https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG%3A3857@png/{z}/{x}/{-y}.png',
+        {
+          attribution: '&copy; IGN Argenmap | ANAC',
+          minZoom: 1,
+          maxNativeZoom: 18,
+          maxZoom: 18,
+          tms: true,
+        }
+      );
+
+      // Selector de mapas base arriba a la derecha
+      L.control.layers(
+        {
+          'IGN Oscuro': argenmapOscuroLayer,
+          'IGN Clásico': argenmapBaseLayer
+        },
+        null,
+        { position: 'topright' }
+      ).addTo(map);
 
       routesLayerGroup = L.layerGroup().addTo(map);
       airportsLayerGroup = L.layerGroup().addTo(map);
