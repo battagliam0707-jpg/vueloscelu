@@ -1499,7 +1499,7 @@
     function onTimelineSliderChange(val) {
       let idx = parseInt(val, 10);
 
-      // En modo Crecimiento (%), nunca permitir comparar el período base contra sí mismo
+      // En modo Crecimiento (%), evitar comparar el período base consigo mismo
       if (state.mode === 'growth' && idx === state.growthBaseIdx) {
         idx = (state.growthBaseIdx + 1) % QUINQUENIOS.length;
         const sliderEl = document.getElementById('timeline-slider');
@@ -1518,6 +1518,9 @@
         const gTargetSel = document.getElementById('growth-target-select');
         if (gTargetSel) gTargetSel.value = String(idx);
       }
+
+      updateDashboardUI();
+    }
 
       updateDashboardUI();
     }
