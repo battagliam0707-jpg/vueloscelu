@@ -47,7 +47,7 @@
     }
   </script>
 
-  <style>
+ <style>
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
@@ -64,6 +64,22 @@
       display: flex;
       justify-content: center;
       align-items: center;
+    }
+
+    .leaflet-control-layers {
+      background: rgba(8, 18, 32, 0.88) !important;
+      backdrop-filter: blur(8px);
+      border: 1px solid #1e3552 !important;
+      border-radius: 10px !important;
+      color: #e2e8f0 !important;
+      font-size: 11px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .leaflet-control-layers-toggle {
+      width: 30px !important;
+      height: 30px !important;
+      filter: invert(1) brightness(1.4);
     }
 
     /* Marco móvil centrado en pantallas grandes, full-screen en celular */
