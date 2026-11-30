@@ -1513,7 +1513,7 @@
     // -----------------------------------------------------------------------
     // 7. REPRODUCTOR TEMPORAL (SLIDER + PLAY/PAUSE)
     // -----------------------------------------------------------------------
-    function onTimelineSliderChange(val) {
+   function onTimelineSliderChange(val) {
       let idx = parseInt(val, 10);
 
       // En modo Crecimiento (%), evitar comparar el período base consigo mismo
@@ -1538,10 +1538,6 @@
 
       updateDashboardUI();
     }
-
-      updateDashboardUI();
-    }
-
 function jumpToMonth(monthIndex) {
   stopTimelinePlay();
   state.monthIdx = monthIndex;
