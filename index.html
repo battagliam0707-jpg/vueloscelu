@@ -2150,9 +2150,6 @@ function startTimelinePlay() {
       const metricUnit = state.metric === 'passengers' ? 'Pasajeros' : 'Vuelos';
 
 const qShort = ['01–05', '06–10', '11–15', '16–20', '21–25', '2026'];
-      const shortComp = state.year !== 'ALL'
-        ? `${String(state.growthBaseYear).slice(-2)}→${String(state.growthTargetYear).slice(-2)}`
-        : `${qShort[state.growthBaseIdx]}→${qShort[state.growthTargetIdx]}`;
       const compareCtx = state.year !== 'ALL'
         ? ` · Comp. ${state.growthBaseYear}→${state.growthTargetYear}`
         : ` · Comp. ${qShort[state.growthBaseIdx]}→${qShort[state.growthTargetIdx]}`;
@@ -2194,6 +2191,17 @@ const qShort = ['01–05', '06–10', '11–15', '16–20', '21–25', '2026'];
               ? 100
               : Math.max(10, Math.min(100, Math.round(((gVal + 30) / (maxAbsGrowth + 30)) * 100))))
           : Math.max(8, Math.round((val / maxVal) * 100));
+
+        const vBaseVal = state.year !== 'ALL'
+          ? getRouteYearSum(r, state.growthBaseYear)
+          : (r.q[state.growthBaseIdx] || 0);
+        const vTargetVal = state.year !== 'ALL'
+          ? getRouteYearSum(r, state.growthTargetYear)
+          : (r.q[state.growthTargetIdx] || 0);
+
+        const shortComp = state.year !== 'ALL'
+          ? `${String(state.growthBaseYear).slice(-2)} (${formatNumberES(vBaseVal)}) → ${String(state.growthTargetYear).slice(-2)} (${formatNumberES(vTargetVal)})`
+          : `${qShort[state.growthBaseIdx]} (${formatNumberES(vBaseVal)}) → ${qShort[state.growthTargetIdx]} (${formatNumberES(vTargetVal)})`;
 
         const isExpanded = state.expandedRouteCards.has(r.id);
         const growthBadgeColor = getGrowthColor(gVal);
