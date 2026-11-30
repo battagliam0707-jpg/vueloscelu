@@ -1497,7 +1497,15 @@
     // 7. REPRODUCTOR TEMPORAL (SLIDER + PLAY/PAUSE)
     // -----------------------------------------------------------------------
     function onTimelineSliderChange(val) {
-      const idx = parseInt(val, 10);
+      let idx = parseInt(val, 10);
+
+      // En modo Crecimiento (%), nunca permitir comparar el período base contra sí mismo
+      if (state.mode === 'growth' && idx === state.growthBaseIdx) {
+        idx = (state.growthBaseIdx + 1) % QUINQUENIOS.length;
+        const sliderEl = document.getElementById('timeline-slider');
+        if (sliderEl) sliderEl.value = String(idx);
+      }
+
       const qObj = QUINQUENIOS[idx];
       if (!qObj) return;
       state.year = 'ALL';
