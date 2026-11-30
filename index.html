@@ -1897,25 +1897,8 @@ function startTimelinePlay() {
 
         const growthEl = document.getElementById('sheet-growth');
         document.getElementById('sheet-growth-label').textContent = compTitle;
-
-        if (!Number.isFinite(gVal)) {
-          const nearest = getNearestComparableBase(route);
-          growthEl.className = 'text-sm font-mono font-bold mt-0.5 text-amber-400';
-          if (nearest) {
-            growthEl.innerHTML = `
-              <div>Sin base</div>
-              <button type="button" onclick="applySuggestedBase('${nearest.type}', ${nearest.value})"
-              class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/40 text-[9px] font-sans font-semibold text-sky-300 hover:bg-sky-500/25 transition">
-              Opción más cercana: ${nearest.label} ↻
-            </button>
-            `;
-          } else {
-            growthEl.textContent = 'Sin base';
-          }
-        } else {
-          growthEl.textContent = formatGrowthLabel(gVal);
-          growthEl.className = `text-sm font-mono font-bold mt-0.5 ${gVal >= 0 ? 'text-emerald-400' : 'text-sky-400'}`;
-        }
+        growthEl.textContent = formatGrowthLabel(gVal);
+        growthEl.className = `text-sm font-mono font-bold mt-0.5 ${gVal >= 0 ? 'text-emerald-400' : 'text-sky-400'}`;
       } else {
         growthBox.classList.add('hidden');
         metricsGrid.classList.remove('grid-cols-3');
