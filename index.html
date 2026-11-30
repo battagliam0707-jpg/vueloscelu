@@ -1497,15 +1497,22 @@
     // 7. REPRODUCTOR TEMPORAL (SLIDER + PLAY/PAUSE)
     // -----------------------------------------------------------------------
     function onTimelineSliderChange(val) {
-  const idx = parseInt(val, 10);
-  const qObj = QUINQUENIOS[idx];
-  if (!qObj) return;
-  state.year = 'ALL';
-  state.monthIdx = null;
-  document.getElementById('filter-year').value = 'ALL';
-  state.quinquenio = qObj.id;
-  updateDashboardUI();
-}
+      const idx = parseInt(val, 10);
+      const qObj = QUINQUENIOS[idx];
+      if (!qObj) return;
+      state.year = 'ALL';
+      state.monthIdx = null;
+      document.getElementById('filter-year').value = 'ALL';
+      state.quinquenio = qObj.id;
+
+      if (state.mode === 'growth') {
+        state.growthTargetIdx = idx;
+        const gTargetSel = document.getElementById('growth-target-select');
+        if (gTargetSel) gTargetSel.value = String(idx);
+      }
+
+      updateDashboardUI();
+    }
 
 function jumpToMonth(monthIndex) {
   stopTimelinePlay();
